@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100d1c"><link rel="manifest" href="/manifest.json">
+  <title>FakeGram</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">F</div><div><b>FAKEGRAM</b><small>Твой мир. Твои сообщения.</small></div></div>
+      <div id="account" class="account muted">Не выполнен вход</div>
+      <div class="section-title">ОФИЦИАЛЬНЫЕ КАНАЛЫ</div>
+      <nav id="channels"></nav>
+      <div class="section-title">ЛИЧНЫЕ СООБЩЕНИЯ</div>
+      <button class="room active" data-room="general"><span class="avatar">💬</span><span><b>Общий чат</b><small>Сообщения сообщества</small></span></button>
+      <div id="adminLink"></div>
+      <div class="side-bottom"><button id="logout" class="ghost hidden">Выйти</button></div>
+    </aside>
+    <main class="main">
+      <header><div><b id="roomTitle">FakeGram</b><small id="roomDesc">Добро пожаловать в мессенджер</small></div><span class="online">● Сервис готов</span></header>
+      <section id="auth" class="auth-card">
+        <div class="big-logo">F</div><h1>Добро пожаловать</h1><p>Войди или создай аккаунт FakeGram.</p>
+        <input id="username" placeholder="Имя пользователя" autocomplete="username">
+        <input id="password" placeholder="Пароль" type="password" autocomplete="current-password">
+        <div class="auth-actions"><button id="login">Войти</button><button id="register" class="secondary">Регистрация</button></div>
+        <div id="authError" class="error"></div>
+      </section>
+      <section id="chat" class="chat hidden">
+        <div id="messages" class="messages"><div class="empty">Выбери чат и отправь первое сообщение 👋</div></div>
+        <form id="sendForm" class="composer"><input id="messageInput" maxlength="4000" placeholder="Написать сообщение..." autocomplete="off"><button>➤</button></form>
+      </section>
+      <section id="admin" class="admin hidden"><h2>Панель управления</h2><p>Управление аккаунтами FakeGram.</p><div id="users"></div></section>
+    </main>
+  </div>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
